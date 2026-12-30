@@ -1,0 +1,16 @@
+name: env-demo
+on: push
+env:
+  APP_NAME: journey
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      LOG_LEVEL: info
+    steps:
+      - name: print APP_NAME
+        run: echo "$APP_NAME $LOG_NAME"
+      - name: Verbose step
+        env:
+          LOG_LEVEL: debug
+        run: echo "$LOG_LEVEL"
