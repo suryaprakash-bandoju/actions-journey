@@ -1,0 +1,19 @@
+name: release
+on: push
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print step
+        run: echo "lint step"
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: unit testing
+        run: echo "unit test completed"
+  package:
+    runs-on: ubuntu-latest
+    needs: [lint, unit-tests]
+    steps:
+    - name: packaging
+      run: echo "packaged"
